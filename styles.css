@@ -1,20 +1,56 @@
+
+/* =========================================================
+   ANIMALGORITHM
+   Minimalist Academic Design
+   ========================================================= */
+
+
+/* ---------------------------------------------------------
+   1. DESIGN SETTINGS
+   --------------------------------------------------------- */
+
 :root {
-  --teal: #004743;
+  /* Brand colours */
+  --teal: #004643;
   --teal-deep: #003530;
-  --sage: #b3c7c6;
-  --sage-deep: #7b9f9d;
-  --bg: #f7f8f7;
-  --surface: #ffffff;
-  --ink: #1b2423;
-  --muted: #4e5c5b;
-  --line: #d5dfde;
-  --line-strong: #b7c6c5;
-  --focus: #004743;
-  --shadow: 0 1px 2px rgba(0, 71, 67, 0.05);
+  --gold: #B38B00;
+
+  /* Supporting colours */
+  --sage: #E3F1F4;
+  --sage-deep: #527C79;
+
+  /* Backgrounds */
+  --bg: #FFFFFF;
+  --surface: #F7FAFA;
+  --surface-alt: #E3F1F4;
+
+  /* Text */
+  --ink: #263238;
+  --muted: #59676B;
+
+  /* Borders and interaction */
+  --line: #DCE5E5;
+  --line-strong: #BCCBCB;
+  --focus: #B38B00;
+
+  /* Effects */
+  --shadow: 0 2px 8px rgba(0, 70, 67, 0.06);
+
+  /* Layout */
   --wrap: 1080px;
-  --sans: "Source Sans 3", "Segoe UI", "Helvetica Neue", Arial, sans-serif;
-  --serif: "Source Serif 4", "Iowan Old Style", "Palatino Linotype", Palatino, serif;
+
+  /* Typography */
+  --sans: "Segoe UI", Arial, sans-serif;
+  --serif: "Segoe UI", Arial, sans-serif;
+
+  --body-size: 16px;
+  --heading-weight: 700;
 }
+
+
+/* ---------------------------------------------------------
+   2. GLOBAL SETTINGS
+   --------------------------------------------------------- */
 
 *,
 *::before,
@@ -31,8 +67,8 @@ body {
   color: var(--ink);
   background: var(--bg);
   font-family: var(--sans);
-  font-size: 1.0625rem;
-  line-height: 1.65;
+  font-size: var(--body-size);
+  line-height: 1.7;
   text-rendering: optimizeLegibility;
 }
 
@@ -42,9 +78,15 @@ img {
   display: block;
 }
 
+
+/* ---------------------------------------------------------
+   3. LINKS
+   --------------------------------------------------------- */
+
 a {
   color: var(--teal);
   text-underline-offset: 0.18em;
+  transition: color 0.2s ease;
 }
 
 a:hover {
@@ -56,6 +98,11 @@ a:focus-visible,
   outline: 2px solid var(--focus);
   outline-offset: 3px;
 }
+
+
+/* ---------------------------------------------------------
+   4. SKIP LINK
+   --------------------------------------------------------- */
 
 .skip-link {
   position: absolute;
@@ -72,16 +119,26 @@ a:focus-visible,
   top: 0.75rem;
 }
 
+
+/* ---------------------------------------------------------
+   5. PAGE CONTAINER
+   --------------------------------------------------------- */
+
 .wrap {
   width: min(calc(100% - 2rem), var(--wrap));
   margin-inline: auto;
 }
 
+
+/* ---------------------------------------------------------
+   6. HEADER AND NAVIGATION
+   --------------------------------------------------------- */
+
 .site-header {
   position: sticky;
   top: 0;
   z-index: 10;
-  background: rgba(255, 255, 255, 0.94);
+  background: rgba(255, 255, 255, 0.96);
   border-bottom: 1px solid var(--line);
   backdrop-filter: blur(10px);
 }
@@ -134,9 +191,17 @@ a:focus-visible,
   color: var(--teal);
 }
 
+
+/* ---------------------------------------------------------
+   7. HERO SECTION
+   --------------------------------------------------------- */
+
 .hero {
-  background:
-    linear-gradient(180deg, #ffffff 0%, #f4f7f6 100%);
+  background: linear-gradient(
+    180deg,
+    #FFFFFF 0%,
+    #F7FAFA 100%
+  );
   border-bottom: 1px solid var(--line);
 }
 
@@ -155,9 +220,14 @@ a:focus-visible,
   border: 1px solid var(--line);
 }
 
+
+/* ---------------------------------------------------------
+   8. TYPOGRAPHY
+   --------------------------------------------------------- */
+
 .eyebrow {
   margin: 0 0 0.55rem;
-  color: var(--sage-deep);
+  color: var(--gold);
   font-size: 0.78rem;
   font-weight: 700;
   letter-spacing: 0.14em;
@@ -167,16 +237,16 @@ a:focus-visible,
 h1,
 h2,
 h3 {
-  font-family: var(--serif);
+  font-family: var(--sans);
   color: var(--teal);
   line-height: 1.2;
-  font-weight: 600;
+  font-weight: var(--heading-weight);
 }
 
 h1 {
   margin: 0;
   font-size: clamp(2.1rem, 4vw, 3.15rem);
-  letter-spacing: 0.08em;
+  letter-spacing: 0.06em;
 }
 
 h2 {
@@ -186,13 +256,14 @@ h2 {
 
 h3 {
   margin: 0 0 0.7rem;
-  font-size: 1.4rem;
+  font-size: 1.3rem;
 }
 
 .tagline {
   margin: 0.85rem 0 1rem;
-  font-family: var(--serif);
-  font-size: 1.28rem;
+  font-family: var(--sans);
+  font-size: 1.2rem;
+  font-weight: 500;
   color: var(--ink);
 }
 
@@ -201,6 +272,11 @@ h3 {
   max-width: 42rem;
   color: var(--muted);
 }
+
+
+/* ---------------------------------------------------------
+   9. ACTION LINKS
+   --------------------------------------------------------- */
 
 .action-links,
 .card-links {
@@ -224,13 +300,23 @@ h3 {
   text-decoration: none;
   font-weight: 600;
   font-size: 0.95rem;
+  transition:
+    background 0.2s ease,
+    border-color 0.2s ease,
+    color 0.2s ease;
 }
 
 .action-links a:hover,
 .card-links a:hover {
   border-color: var(--teal);
-  background: #f3f8f7;
+  background: var(--sage);
+  color: var(--teal-deep);
 }
+
+
+/* ---------------------------------------------------------
+   10. SECTIONS
+   --------------------------------------------------------- */
 
 .section {
   padding: 4.25rem 0;
@@ -253,8 +339,13 @@ h3 {
   width: 3.25rem;
   height: 3px;
   margin-top: 0.9rem;
-  background: var(--sage);
+  background: var(--gold);
 }
+
+
+/* ---------------------------------------------------------
+   11. CARDS
+   --------------------------------------------------------- */
 
 .card-grid {
   display: grid;
@@ -280,6 +371,11 @@ h3 {
   margin-top: 0.25rem;
 }
 
+
+/* ---------------------------------------------------------
+   12. PUBLICATIONS
+   --------------------------------------------------------- */
+
 .pub-list {
   margin: 0;
   padding: 0;
@@ -298,7 +394,7 @@ h3 {
 
 .pub-list li::before {
   content: counter(pubs, decimal-leading-zero);
-  color: var(--sage-deep);
+  color: var(--gold);
   font-weight: 700;
   font-variant-numeric: tabular-nums;
   padding-top: 0.15rem;
@@ -320,6 +416,11 @@ h3 {
   font-weight: 600;
 }
 
+
+/* ---------------------------------------------------------
+   13. ABOUT SECTION
+   --------------------------------------------------------- */
+
 .about-grid {
   display: grid;
   gap: 0.25rem;
@@ -327,7 +428,7 @@ h3 {
 
 .about-role {
   margin: 0 0 0.35rem !important;
-  color: var(--sage-deep) !important;
+  color: var(--gold) !important;
   font-size: 0.78rem;
   font-weight: 700;
   letter-spacing: 0.14em;
@@ -342,9 +443,14 @@ h3 {
   color: var(--ink) !important;
 }
 
+
+/* ---------------------------------------------------------
+   14. FOOTER
+   --------------------------------------------------------- */
+
 .site-footer {
   border-top: 1px solid var(--line);
-  background: #fff;
+  background: var(--surface);
   padding: 1.4rem 0 1.6rem;
   color: var(--muted);
   font-size: 0.95rem;
@@ -361,7 +467,13 @@ h3 {
   margin: 0;
 }
 
+
+/* ---------------------------------------------------------
+   15. TABLET RESPONSIVE DESIGN
+   --------------------------------------------------------- */
+
 @media (max-width: 800px) {
+
   .hero-inner {
     grid-template-columns: 1fr;
     justify-items: start;
@@ -381,9 +493,16 @@ h3 {
   .section {
     padding: 3rem 0;
   }
+
 }
 
+
+/* ---------------------------------------------------------
+   16. MOBILE RESPONSIVE DESIGN
+   --------------------------------------------------------- */
+
 @media (max-width: 560px) {
+
   .header-inner {
     flex-direction: column;
     align-items: flex-start;
@@ -402,10 +521,26 @@ h3 {
   .pub-list li {
     grid-template-columns: 1.7rem minmax(0, 1fr);
   }
+
 }
 
+
+/* ---------------------------------------------------------
+   17. ACCESSIBILITY
+   --------------------------------------------------------- */
+
 @media (prefers-reduced-motion: reduce) {
+
   html {
     scroll-behavior: auto;
   }
+
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+  }
+
 }
